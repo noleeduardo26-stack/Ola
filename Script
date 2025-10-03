@@ -1,0 +1,99 @@
+localocalocal Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UIS = game:GetService("UserInputService")
+
+-- ===== Ventana principal =====
+local ScreenGui = Instance.new("ScreenGui", game.CoreGui)
+ScreenGui.Name = "EdxzHub"
+
+local MainFrame = Instance.new("Frame", ScreenGui)
+MainFrame.Size = UDim2.new(0, 350, 0, 250)
+MainFrame.Position = UDim2.new(0.3, 0, 0.3, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.BackgroundTransparency = 0.2
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+-- Bordes rainbow
+local UIStroke = Instance.new("UIStroke", MainFrame)
+UIStroke.Thickness = 3
+task.spawn(function()
+    while task.wait() do
+        for i = 0, 1, 0.01 do
+            UIStroke.Color = Color3.fromHSV(i, 1, 1)
+            task.wait(0.05)
+        end
+    end
+end)
+
+local UICorner = Instance.new("UICorner", MainFrame)
+UICorner.CornerRadius = UDim.new(0, 8)
+
+-- Título
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundTransparency = 1
+Title.Text = "Edxz Hub - Murders vs Sheriff"
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 20
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- ===== Botones / Opciones =====
+local function newButton(text, color, pos, callback)
+    local b = Instance.new("TextButton", MainFrame)
+    b.Size = UDim2.new(0, 300, 0, 35)
+    b.Position = UDim2.new(0.07, 0, pos, 0)
+    b.BackgroundColor3 = color
+    b.Text = text
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Font = Enum.Font.SourceSansBold
+    b.TextSize = 18
+    b.MouseButton1Click:Connect(callback)
+    return b
+end
+
+-- Variables
+local espEnabled = false
+local hitboxEnabled = false
+local hitboxSize = 3
+
+-- ESP Toggle
+local ESPBtn = newButton("Activar ESP Rainbow", Color3.fromRGB(80,80,80), 0.2, function()
+    espEnabled = not espEnabled
+    ESPBtn.Text = espEnabled and "Desactivar ESP Rainbow" or "Activar ESP Rainbow"
+    print("ESP:", espEnabled)
+end)
+
+-- Hitbox Toggle
+local HitboxBtn = newButton("Activar Hitbox", Color3.fromRGB(80,80,80), 0.35, function()
+    hitboxEnabled = not hitboxEnabled
+    HitboxBtn.Text = hitboxEnabled and "Desactivar Hitbox" or "Activar Hitbox"
+    print("Hitbox:", hitboxEnabled)
+end)
+
+-- Aumentar
+local IncreaseBtn = newButton("⬆ Aumentar Tamaño", Color3.fromRGB(0, 150, 0), 0.5, function()
+    hitboxSize = hitboxSize + 1
+    print("Hitbox aumentado a:", hitboxSize)
+end)
+
+-- Disminuir
+local DecreaseBtn = newButton("⬇ Disminuir Tamaño", Color3.fromRGB(150, 0, 0), 0.65, function()
+    hitboxSize = math.max(1, hitboxSize - 1)
+    print("Hitbox reducido a:", hitboxSize)
+end)
+
+-- Slider simple (texto de referencia)
+local SliderLabel = Instance.new("TextLabel", MainFrame)
+SliderLabel.Size = UDim2.new(1, 0, 0, 30)
+SliderLabel.Position = UDim2.new(0, 0, 0.8, 0)
+SliderLabel.BackgroundTransparency = 1
+SliderLabel.Font = Enum.Font.SourceSans
+SliderLabel.TextSize = 18
+SliderLabel.TextColor3 = Color3.fromRGB(255,255,255)
+SliderLabel.Text = "Tamaño Hitbox: "..hitboxSize
+
+-- Actualiza slider
+game:GetService("RunService").RenderStepped:Connect(function()
+    SliderLabel.Text = "Tamaño Hitbox: "..hitboxSize
+end)
